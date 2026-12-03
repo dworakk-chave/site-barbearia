@@ -234,11 +234,9 @@
       .then(function (res) {
         if (res.status === 201) {
           form.reset();
-          el.data.value = '';
           resetHoras('Escolha a data primeiro');
           campos.forEach(function (c) { setErro(c, ''); });
           mostrarStatus('Agendamento confirmado! Te esperamos lá. ✂️', 'ok');
-          form.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
         if (res.j && res.j.erros) {

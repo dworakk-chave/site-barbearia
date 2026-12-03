@@ -27,8 +27,8 @@ const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
 const TRUST_PROXY = process.env.TRUST_PROXY === 'true';
 const SITE_URL = process.env.SITE_URL || ''; // ex.: https://minhabarbearia.com.br
-const SUPABASE_URL = (process.env.SUPABASE_URL || '').trim().replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
-const SUPABASE_KEY = (process.env.SUPABASE_SERVICE_KEY || '').trim();
+const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
+const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY || '';
 const USE_SUPABASE = Boolean(SUPABASE_URL && SUPABASE_KEY);
 const LOCAL_DB = path.join(__dirname, 'dados-local.json');
 
@@ -98,17 +98,15 @@ function validarAgendamento(b) {
 
 // ---------- Armazenamento ----------
 async function sb(pathAndQuery, options = {}) {
-  // Chaves antigas (service_role) são JWT e vão também em Authorization.
-  // Chaves novas (sb_secret_...) não são JWT e vão só no cabeçalho apikey.
-  const headers = { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', ...(options.headers || {}) };
-  if (SUPABASE_KEY.startsWith('eyJ')) headers.Authorization = `Bearer ${SUPABASE_KEY}`;
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/${pathAndQuery}`, { ...options, headers });
-  if (!res.ok && res.status !== 409) {
-    // Registra o motivo no log do servidor (a resposta do Supabase nunca contém a chave)
-    let corpo = '';
-    try { corpo = (await res.clone().text()).slice(0, 300); } catch { /* ignora */ }
-    console.error('[supabase]', res.status, corpo);
-  }
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${pathAndQuery}`, {
+    ...options,
+    headers: {
+      apikey: SUPABASE_KEY,
+      Authorization: `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+      ...(options.headers || {}),
+    },
+  });
   return res;
 }
 
