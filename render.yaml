@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: barbearia
+    runtime: node
+    plan: free
+    buildCommand: echo "sem dependencias para instalar"
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      # Preencha estes três no painel do Render (ficam só no servidor):
+      - key: SITE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false

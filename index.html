@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navalha &amp; Cia — Barbearia</title>
+  <meta name="description" content="Barbearia clássica: corte, barba e sobrancelha. Agende seu horário online.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#agendar">Ir para o agendamento</a>
+
+  <header class="topo">
+    <div class="container topo__in">
+      <a class="logo" href="/">Navalha <span>&amp;</span> Cia</a>
+      <nav aria-label="Principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#agendar" class="btn btn--sm">Agendar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Barbearia clássica</p>
+        <h1>Estilo afiado,<br>do jeito que você gosta.</h1>
+        <p class="lead">Corte, barba e sobrancelha com hora marcada e sem fila de espera.</p>
+        <a class="btn" href="#agendar">Agendar horário</a>
+      </div>
+    </section>
+
+    <section id="servicos" class="secao">
+      <div class="container">
+        <h2>Serviços</h2>
+        <ul class="cards">
+          <li class="card"><h3>Corte</h3><p>Tesoura ou máquina, finalizado com navalha.</p><strong>R$ 45</strong></li>
+          <li class="card"><h3>Barba</h3><p>Toalha quente, óleo e acabamento na navalha.</p><strong>R$ 35</strong></li>
+          <li class="card"><h3>Corte + Barba</h3><p>O combo completo com desconto.</p><strong>R$ 70</strong></li>
+          <li class="card"><h3>Sobrancelha</h3><p>Design e limpeza com navalha.</p><strong>R$ 15</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="sobre" class="secao secao--alt">
+      <div class="container grid2">
+        <div>
+          <h2>Sobre a casa</h2>
+          <p>Atendimento tranquilo, ambiente confortável e profissionais experientes. Aqui você chega, relaxa e sai com a cara nova.</p>
+          <p class="mut">Endereço: [Rua Exemplo, 123 — Cidade/UF]<br>WhatsApp: [(00) 00000-0000]</p>
+        </div>
+        <div>
+          <h3>Horário de funcionamento</h3>
+          <ul class="horarios">
+            <li><span>Terça a sexta</span><span>09h às 19h</span></li>
+            <li><span>Sábado</span><span>09h às 19h</span></li>
+            <li><span>Domingo e segunda</span><span>Fechado</span></li>
+          </ul>
+          <p class="mut">Intervalo para almoço das 12h às 13h.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="agendar" class="secao">
+      <div class="container container--sm">
+        <h2>Agende seu horário</h2>
+        <form id="form-agenda" novalidate>
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" maxlength="80" required aria-describedby="erro-nome">
+            <p class="erro" id="erro-nome" role="alert"></p>
+          </div>
+
+          <div class="linha">
+            <div class="campo">
+              <label for="telefone">Telefone / WhatsApp</label>
+              <input id="telefone" name="telefone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(00) 00000-0000" maxlength="15" required aria-describedby="erro-telefone">
+              <p class="erro" id="erro-telefone" role="alert"></p>
+            </div>
+            <div class="campo">
+              <label for="email">E-mail <small>(opcional)</small></label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="erro-email">
+              <p class="erro" id="erro-email" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="servico">Serviço</label>
+            <select id="servico" name="servico" required aria-describedby="erro-servico">
+              <option value="">Selecione…</option>
+              <option value="corte">Corte — R$ 45</option>
+              <option value="barba">Barba — R$ 35</option>
+              <option value="combo">Corte + Barba — R$ 70</option>
+              <option value="sobrancelha">Sobrancelha — R$ 15</option>
+            </select>
+            <p class="erro" id="erro-servico" role="alert"></p>
+          </div>
+
+          <div class="linha">
+            <div class="campo">
+              <label for="data">Data</label>
+              <input id="data" name="data" type="date" required aria-describedby="erro-data">
+              <p class="erro" id="erro-data" role="alert"></p>
+            </div>
+            <div class="campo">
+              <label for="hora">Horário</label>
+              <select id="hora" name="hora" required disabled aria-describedby="erro-hora">
+                <option value="">Escolha a data primeiro</option>
+              </select>
+              <p class="erro" id="erro-hora" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="observacao">Observação <small>(opcional)</small></label>
+            <textarea id="observacao" name="observacao" rows="3" maxlength="300" aria-describedby="erro-observacao"></textarea>
+            <p class="erro" id="erro-observacao" role="alert"></p>
+          </div>
+
+          <!-- Honeypot anti-robô: humanos não veem -->
+          <div class="hp" aria-hidden="true">
+            <label for="website">Não preencha este campo</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="campo campo--check">
+            <input id="consentimento" name="consentimento" type="checkbox" required aria-describedby="erro-consentimento">
+            <label for="consentimento">Li e aceito a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a> e os <a href="/termos" target="_blank" rel="noopener">Termos de Condições</a>.</label>
+            <p class="erro" id="erro-consentimento" role="alert"></p>
+          </div>
+
+          <button class="btn" type="submit" id="enviar">Confirmar agendamento</button>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__in">
+      <p>© <span id="ano"></span> Navalha &amp; Cia — [Razão Social], CNPJ [00.000.000/0000-00]</p>
+      <p>
+        <a href="/privacidade">Política de Privacidade</a> ·
+        <a href="/termos">Termos de Condições</a> ·
+        <button type="button" class="linkbtn" data-cookie-prefs>Preferências de cookies</button>
+      </p>
+    </div>
+  </footer>
+
+  <script src="/main.js"></script>
+</body>
+</html>

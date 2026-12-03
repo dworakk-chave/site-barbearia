@@ -1,0 +1,4 @@
+.env
+dados-local.json
+node_modules/
+*.log

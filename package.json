@@ -1,0 +1,13 @@
+{
+  "name": "barbearia-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site de barbearia com agendamento, LGPD, HTTPS forçado e banco com chave só no servidor",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
