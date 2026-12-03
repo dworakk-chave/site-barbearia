@@ -76,6 +76,28 @@
   campos.forEach(function (c) { el[c] = document.getElementById(c); });
   var statusEl = document.getElementById('status');
   var btn = document.getElementById('enviar');
+  var sucesso = document.getElementById('sucesso');
+  var SERVICOS = { corte: 'Corte', barba: 'Barba', combo: 'Corte + Barba', sobrancelha: 'Sobrancelha' };
+
+  // Fecha o formulário e mostra a confirmação com o resumo do agendamento
+  function mostrarConfirmacao(dados) {
+    var p = dados.data.split('-');
+    var primeiroNome = dados.nome.split(' ')[0];
+    document.getElementById('sucesso-resumo').textContent =
+      primeiroNome + ', seu horário está reservado: ' + (SERVICOS[dados.servico] || dados.servico) +
+      ' em ' + p[2] + '/' + p[1] + '/' + p[0] + ' às ' + dados.hora + '.';
+    form.hidden = true;
+    sucesso.hidden = false;
+    var titulo = document.getElementById('sucesso-titulo');
+    titulo.focus();
+    sucesso.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  document.getElementById('novo-agendamento').addEventListener('click', function () {
+    sucesso.hidden = true;
+    form.hidden = false;
+    mostrarStatus('', '');
+    el.nome.focus();
+  });
 
   function isoLocal(d) {
     var m = String(d.getMonth() + 1).padStart(2, '0');
@@ -236,7 +258,8 @@
           form.reset();
           resetHoras('Escolha a data primeiro');
           campos.forEach(function (c) { setErro(c, ''); });
-          mostrarStatus('Agendamento confirmado! Te esperamos lá. ✂️', 'ok');
+          mostrarStatus('', '');
+          mostrarConfirmacao(corpo);
           return;
         }
         if (res.j && res.j.erros) {
