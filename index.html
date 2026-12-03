@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Navalha &amp; Cia — Barbearia</title>
+  <title>Waki Barbearia</title>
   <meta name="description" content="Barbearia clássica: corte, barba e sobrancelha. Agende seu horário online.">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -12,7 +12,7 @@
 
   <header class="topo">
     <div class="container topo__in">
-      <a class="logo" href="/">Navalha <span>&amp;</span> Cia</a>
+      <a class="logo" href="/">Waki <span>Barbearia</span></a>
       <nav aria-label="Principal">
         <a href="#servicos">Serviços</a>
         <a href="#sobre">Sobre</a>
@@ -133,13 +133,20 @@
           <button class="btn" type="submit" id="enviar">Confirmar agendamento</button>
           <p id="status" class="status" role="status" aria-live="polite"></p>
         </form>
+
+        <div id="sucesso" class="sucesso" hidden>
+          <h3 id="sucesso-titulo" tabindex="-1">Agendamento confirmado!</h3>
+          <p id="sucesso-resumo"></p>
+          <p class="mut">Se precisar remarcar ou cancelar, avise com antecedência. Os detalhes estão nos Termos de Condições.</p>
+          <button type="button" class="btn" id="novo-agendamento">Fazer outro agendamento</button>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="rodape">
     <div class="container rodape__in">
-      <p>© <span id="ano"></span> Navalha &amp; Cia — [Razão Social], CNPJ [00.000.000/0000-00]</p>
+      <p>© <span id="ano"></span> Waki Barbearia — [Razão Social], CNPJ [00.000.000/0000-00]</p>
       <p>
         <a href="/privacidade">Política de Privacidade</a> ·
         <a href="/termos">Termos de Condições</a> ·

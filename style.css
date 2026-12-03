@@ -96,6 +96,13 @@ input[aria-invalid=true], select[aria-invalid=true], textarea[aria-invalid=true]
 .status--ok { color: var(--ok); }
 .status--erro { color: var(--erro); }
 
+/* Confirmação após agendar */
+.sucesso { background: #1e1b18; border: 1px solid var(--gold); border-radius: var(--raio); padding: 1.8rem 1.5rem; text-align: center; }
+.sucesso[hidden] { display: none; }
+.sucesso h3 { font: 700 1.6rem Georgia, serif; color: var(--ok); margin: 0 0 .8rem; }
+.sucesso h3:focus { outline: none; }
+.sucesso p { margin: 0 0 1rem; }
+
 /* Rodapé */
 .rodape { border-top: 1px solid #2a2622; padding: 2rem 0; color: var(--mut); font-size: .9rem; }
 .rodape__in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 2rem; }
